@@ -19,8 +19,12 @@
  *   lz:bytes:N      bytes in hex, N a row
  *   lz:nibbles:N    a hex digit a cell, N a row, two to a byte, the high first
  *   lz:colors:N     BGR555 colors, N a row
- *   lz, lz:event    bytes in hex, sixteen a row (scripts and lists the game
- *                   unpacks, whose own text is still to come: issue #130)
+ *   lz              bytes in hex, sixteen a row (packed streams the
+ *                   catalogue gives no finer codec)
+ *
+ * The locations' event scripts and the world maps' place lists (`lz:event`,
+ * `lz:place-lists`) are packed too, but are written as scripts instead
+ * (frontend/scripts.h).
  *
  * A tilemap entry is `TTT:P:hvp`: the tile's number (three hex digits), its
  * palette, and `h`, `v` and `p` where it is flipped across, flipped down and
